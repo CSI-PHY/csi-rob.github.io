@@ -1,4 +1,4 @@
-import {mountLearning} from './learning.js';
+import {mountLearning} from './learning.js?v=361.2';
 const $=s=>document.querySelector(s), enc=new TextEncoder(),dec=new TextDecoder();
 const field=(key,label,type='textarea')=>[key,label,type];
 // labels for vaults saved before stages carried their own `fields`
@@ -179,7 +179,7 @@ function runTile(r){const tile=el('div',undefined,'run-tile '+(r.success?'ok':'f
  b.onclick=show;slot.append(b);tile.append(slot);if(r.calls&&r.calls.length){const count=new Map();r.calls.forEach(c=>{const f=c[1].split('(')[0];count.set(f,(count.get(f)||0)+1);});tile.append(el('p','调用：'+[...count].map(([f,n])=>f+'×'+n).join('、'),'run-calls'));const d=el('details',undefined,'call-list');d.append(el('summary','每个回合调用了什么（'+r.calls.length+' 个回合，'+r.calls.filter(c=>!c[2]).length+' 次没成）'));const t=el('table'),body=el('tbody');r.calls.forEach(c=>{const tr=el('tr',undefined,c[2]?'':'bad');tr.append(el('td',String(c[0])),el('td',c[1],'call'),el('td',(c[2]?'✓ ':'✗ ')+c[3]),el('td',c[4]?c[4]+' 步':''));body.append(tr);});t.append(body);d.append(t);tile.append(d);}tile.append(el('p',r.from,'run-from'));if(runUrls.has(r.id))show();return tile;}
 async function renderGallery(root){const panel=el('div',undefined,'panel gallery'),h=el('div',undefined,'panel-title');h.append(el('h2','运行记录（视频）'));panel.append(h);root.append(panel);
  mountLearning(panel,gallerySuite||'robodojo',galleryTask,open,el,un64);
- if(!gallery){const loading=el('p','正在读取运行记录的索引…','muted');panel.append(loading);try{await loadGallery();}catch(e){loading.textContent='读取失败：'+e.message;return;}if(view!=='gallery')return;loading.remove();}
+ if(!gallery){const history=el('button','加载历史视频与全部任务（按需读取）','plan-link'),status=el('p','当前学习状态、参数和关键帧会独立载入。历史视频索引较大，需要时再读取。','muted');panel.append(history,status);history.onclick=async()=>{history.disabled=true;status.textContent='正在读取历史视频索引…';try{await loadGallery();if(view==='gallery')render();}catch(e){status.textContent='读取失败：'+e.message;history.disabled=false;}};return;}
  const suite=gallery.suites.find(x=>x.id===gallerySuite)||gallery.suites[0];gallerySuite=suite.id;
  const tabs=el('div',undefined,'gallery-tabs');gallery.suites.forEach(x=>{const b=el('button',x.name+' · '+x.tasks.length+' 个任务 · '+x.count+' 局','plan-link'+(x.id===suite.id?' on':''));b.onclick=()=>{gallerySuite=x.id;galleryTask=null;render();scrollTo(0,0);};tabs.append(b);});
  panel.append(el('p','每个数据集下每个任务一张卡片；点开是这个任务最近的对局：做成的和没做成的各取最近两局（每个模型各取），标明哪个版本、哪个模型跑的。索引更新于 '+gallery.updated+'。','muted'),tabs,el('p',suite.about,'muted'));
