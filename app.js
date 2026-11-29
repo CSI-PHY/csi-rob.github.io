@@ -144,6 +144,9 @@ $('#export').onclick=async()=>download(JSON.stringify(await seal(state)),'csi-ro
 // video is a sealed file of its own, fetched when its tile is opened. Comments are kept in data/comments.json of the
 // repository, sealed with the workspace's key and written through GitHub's API with the collaborator's token.
 let gallery=null,gallerySuite=null,galleryTask=null,galleryFilter='all',comments=null,commentsSha=null;
+function galleryRoute(){const parts=location.hash.slice(1).split('/').map(decodeURIComponent);if(parts[0]!=='runs')return;view='gallery';gallerySuite=parts[1]||'robodojo';galleryTask=parts[2]||null;}
+galleryRoute();
+addEventListener('hashchange',()=>{galleryRoute();if(state)render();});
 const runUrls=new Map(),drafts=new Map();
 const COMMENTS_API='https://api.github.com/repos/CSI-PHY/csi-rob.github.io/contents/data/comments.json';
 async function loadGallery(){if(!gallery){const r=await fetch('data/gallery.json',{cache:'no-store'});if(!r.ok)throw Error('运行记录的索引无法读取（'+r.status+'）');gallery=await open(await r.json());}return gallery;}
@@ -167,7 +170,7 @@ function commentBox(where,label){const box=el('div',undefined,'comment-box'),are
  const bar=el('div',undefined,'comment-actions');bar.append(send,state_);box.append(area,bar,list);show();if(!comments)loadComments().then(show);return box;}
 function runTile(r){const tile=el('div',undefined,'run-tile '+(r.success?'ok':'fail')),head=el('p');head.append(badge({success:r.success,result:r.success?'✓ 做成':'✗ 没做成'}),document.createTextNode(' '),el('strong','版本 '+r.version+' · '+r.model));
  const minutes=x=>x>=60?(x/60).toFixed(1)+' 分钟':x+' 秒';
- tile.append(head,el('p',r.kind+(r.layout!==null&&r.layout!==undefined?' · 布局 '+r.layout:'')+' · '+r.turns+' 回合 · '+r.steps+(r.budget?' / '+r.budget:'')+' 步','muted'),
+ tile.append(head,el('p',(r.at?new Date(r.at).toLocaleString('zh-CN',{hour12:false})+' · ':'')+r.kind+(r.layout!==null&&r.layout!==undefined?' · 布局 '+r.layout:'')+' · '+r.turns+' 回合 · '+r.steps+(r.budget?' / '+r.budget:'')+' 步','muted'),
   el('p',(END_REASONS[r.end]||r.end||'')+(r.think?' · 思考 '+minutes(r.think)+'，执行 '+minutes(r.act):''),'muted'));
  const slot=el('div',undefined,'run-video'),b=el('button','▶ 看视频','plan-link');
  const show=async()=>{b.disabled=true;b.textContent='正在读取视频…';try{if(!runUrls.has(r.id)){const f=await fetch(r.file,{cache:'force-cache'});if(!f.ok)throw Error(f.status);const v=await open(await f.json());runUrls.set(r.id,URL.createObjectURL(new Blob([un64(v.data)],{type:v.type})));}
