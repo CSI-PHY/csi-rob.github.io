@@ -1,3 +1,4 @@
+import {mountLearning} from './learning.js';
 const $=s=>document.querySelector(s), enc=new TextEncoder(),dec=new TextDecoder();
 const field=(key,label,type='textarea')=>[key,label,type];
 // labels for vaults saved before stages carried their own `fields`
@@ -182,6 +183,7 @@ async function renderGallery(root){const panel=el('div',undefined,'panel gallery
  const tabs=el('div',undefined,'gallery-tabs');gallery.suites.forEach(x=>{const b=el('button',x.name+' · '+x.tasks.length+' 个任务 · '+x.count+' 局','plan-link'+(x.id===suite.id?' on':''));b.onclick=()=>{gallerySuite=x.id;galleryTask=null;render();scrollTo(0,0);};tabs.append(b);});
  panel.append(el('p','每个数据集下每个任务一张卡片；点开是这个任务最近的对局：做成的和没做成的各取最近两局（每个模型各取），标明哪个版本、哪个模型跑的。索引更新于 '+gallery.updated+'。','muted'),tabs,el('p',suite.about,'muted'));
  const task=suite.tasks.find(x=>x.id===galleryTask);
+ mountLearning(panel,suite.id,galleryTask,open,el,un64);
  if(!task){const cards=el('div',undefined,'cards');suite.tasks.forEach(t=>{const card=el('button',undefined,'card '+(t.solved?'ok':'fail'));if(t.image){const img=el('img');img.loading='lazy';img.src='data:image/jpeg;base64,'+t.image;img.alt=t.title;card.append(img);}
    card.append(el('strong',t.title),el('span',t.text,'card-text'),el('span','最近 '+t.count+' 局 · 做成 '+t.solved+' · 版本 '+t.versions,'card-count'));card.onclick=()=>{galleryTask=t.id;galleryFilter='all';render();scrollTo(0,0);};cards.append(card);});
   panel.append(cards,commentBox(suite.name,'对 '+suite.name+' 的留言（也会列出它下面各任务的留言）'));return;}

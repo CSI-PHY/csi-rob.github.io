@@ -86,3 +86,8 @@ main.wide .paper-frame{height:calc(100vh - 150px)}header{display:flex;justify-co
 
 /* Documentation links wrap into readable rows on narrow screens. */
 .doc .paper-actions{flex-wrap:wrap}.doc .paper-actions .plan-link{flex:0 1 auto;max-width:100%}
+
+.learning-panel{margin:22px 0;padding:20px;border:1px solid var(--line,#d6dee5);border-radius:12px;background:var(--panel,#fff)}
+.learning-task{padding:14px 0;border-top:1px solid #dce2e8}.learning-task select{max-width:100%;padding:8px;margin:10px 0}.learning-task pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:420px;overflow:auto;font-size:12px;line-height:1.5}.learning-keyframes{display:flex;gap:5px;flex-wrap:wrap}.learning-frame img{display:block;max-width:100%;height:auto;margin:8px 0}.learning-episode .call-list{max-height:580px;overflow:auto}.learning-task .call-list summary{cursor:pointer}.learning-task .call-list td{vertical-align:top}
+.learning-panel{overflow-wrap:anywhere;min-width:0}.learning-task,.learning-episode{min-width:0}.learning-episode table{width:100%;table-layout:fixed}.learning-episode td:first-child{width:42px}.learning-episode td:last-child{width:24px}.learning-episode td{white-space:normal;overflow-wrap:anywhere}.learning-task select{box-sizing:border-box;width:100%}
+.learning-episode table{min-width:0}.gallery h3,.gallery h4{overflow-wrap:anywhere}.task-top>div{min-width:0}
