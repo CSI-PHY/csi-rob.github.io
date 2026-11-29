@@ -3,7 +3,7 @@ export function mountLearning(parent, suite, taskId, decode, element, un64) {
  const el=element, box=el('section',undefined,'learning-panel');parent.append(box);
  let timer, value, selected;
  const phases={baseline:'尝试布局',review:'分析失败',audit:'检查实现',learn:'学习示范',reflect:'总结方向',design:'设计与小实验',target:'验证目标',validate:'验证候选',examine:'独立审视',complete:'本轮结束',archive:'归档'};
- const tasks=()=>value.tasks.filter(t=>(t.env?.suite===suite||(suite==='libero'&&t.env?.suite?.startsWith('libero')))&&(!taskId||String(t.env.task??t.env.task_id)===taskId));
+ const tasks=()=>value.tasks.filter(t=>(t.env?.suite===suite||(suite==='libero'&&t.env?.suite?.startsWith('libero')))&&(taskId?String(t.env.task??t.env.task_id)===taskId:!t.archived));
  const frameUrls=new Map();
  async function showFrame(frame, slot){
   slot.replaceChildren(el('p','读取原始输入帧…'));
@@ -36,6 +36,7 @@ export function mountLearning(parent, suite, taskId, decode, element, un64) {
   box.append(el('p',`AGX 采集于 ${new Date(value.captured_at*1000).toLocaleString('zh-CN',{hour12:false})} · ${Math.max(0,Math.floor(age/60))} 分钟前。发布器每约 3 分钟同步，网页每分钟检查。${age>600?' 快照已过期，请勿将下列状态视为仍在运行。':''}`,'muted'));
   const mine=tasks();if(!mine.length){box.append(el('p','当前批次及最近完成轮次中没有这个任务。历史对局见下方。'));return;}
   mine.forEach(t=>{const card=el('div',undefined,'learning-task');card.append(el('h4',`${t.active?'正在学习 · ':''}${t.env.task??t.env.task_id} · ${phases[t.phase]||t.phase}`),el('p',`轮次 ${t.id} · 基线 ${t.base_version||'?'} · ${t.adopted?'已采用改动':t.candidate_ready?'候选待整合':'未采用新版本'}`,'muted'));
+   if(t.observed_at)card.append(el('p','本任务记录于 '+new Date(t.observed_at*1000).toLocaleString('zh-CN',{hour12:false})+(t.archived?' · 最近已结束轮次':''),'muted'));
    if(t.error)card.append(el('pre',JSON.stringify(t.error,null,2)));
    if(t.decision)card.append(el('p','轮次结论：'+JSON.stringify(t.decision)));
    const reports=el('details');reports.append(el('summary','子任务、诊断和修改报告'));
