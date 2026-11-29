@@ -33,10 +33,10 @@ export function mountLearning(parent, suite, taskId, decode, element, un64) {
   header.append(el('h3','当前学习与关键帧'),refresh);box.append(header);
   if(!value){box.append(el('p','尚未取得学习快照。'));return;}
   const age=Date.now()/1000-value.captured_at;
-  box.append(el('p',`AGX 采集于 ${new Date(value.captured_at*1000).toLocaleString('zh-CN',{hour12:false})} · ${Math.max(0,Math.floor(age/60))} 分钟前。发布器每约 3 分钟同步，网页每分钟检查。${age>600?' 快照已过期，请勿将下列状态视为仍在运行。':''}`,'muted'));
+  box.append(el('p',`AGX 采集于 ${new Date(value.captured_at*1000).toLocaleString('zh-CN',{hour12:false})} · ${Math.max(0,Math.floor(age/60))} 分钟前。发布器每约 3 分钟尝试同步，传输及构建另计；网页每分钟检查。${age>600?' 快照已过期，请勿将下列状态视为仍在运行。':''}`,'muted'));
   const mine=tasks();if(!mine.length){box.append(el('p','当前批次及最近完成轮次中没有这个任务。历史对局见下方。'));return;}
   mine.forEach(t=>{const card=el('div',undefined,'learning-task');card.append(el('h4',`${t.active?'正在学习 · ':''}${t.env.task??t.env.task_id} · ${phases[t.phase]||t.phase}`),el('p',`轮次 ${t.id} · 基线 ${t.base_version||'?'} · ${t.adopted?'已采用改动':t.candidate_ready?'候选待整合':'未采用新版本'}`,'muted'));
-   if(t.observed_at)card.append(el('p','本任务记录于 '+new Date(t.observed_at*1000).toLocaleString('zh-CN',{hour12:false})+(t.archived?' · 最近已结束轮次':''),'muted'));
+   if(t.observed_at)card.append(el('p','本任务记录于 '+new Date(t.observed_at*1000).toLocaleString('zh-CN',{hour12:false})+(t.archived?' · 上次保存的轮次记录':''),'muted'));
    if(t.error)card.append(el('pre',JSON.stringify(t.error,null,2)));
    if(t.decision)card.append(el('p','轮次结论：'+JSON.stringify(t.decision)));
    const reports=el('details');reports.append(el('summary','子任务、诊断和修改报告'));
