@@ -2,6 +2,15 @@
 
 A password-encrypted research task board based on the CSI World workspace. Eight stages cover benchmark selection, model baselines, three harness toy experiments, optional PEAR LoRA training, held-out evaluation, and reporting. Since 2026-11-23 a proof of concept comes first in the sidebar: a plan page ("详细计划") and six steps with 19 tasks (PEAR and Opus native baselines, a harness written by the large model, harness iteration for PEAR on 3 tasks, then 10 tasks). The plan page lists, for every point of the plan, the tasks that carry it out, and each task links back to its point. Results are listed under their step: each episode has a video (an encrypted attachment in the vault) and a step-by-step record of every model call (input text and frames, reasoning, answer, action, execution) kept in an encrypted file of its own under `data/episodes/`, fetched and decrypted when the episode is opened. Since 2026-11-24 the plan page opens with one table of results over the ten LIBERO-Long tasks, a page "Harness 说明" describes the function library, its versions, how it is improved and the record of each improvement round, each step's episodes are folded into one list, and an episode's video is an encrypted file of its own under `data/videos/`, fetched when asked for (the vault itself no longer holds videos). The site's content is generated from the result files by `poc/site_tools/publish.py` of the project. Since 2026-11-25 the sidebar opens with "Research Proposal": the two-page proposal as a PDF, kept as an encrypted file under `data/files/`, decrypted and shown in the page when opened, with buttons to open it in a tab or download it. The original eight stages follow unchanged, folded under "完整计划". The vault contains 76 actionable tasks (19 proof-of-concept, 57 original), each with a completion criterion. All experimental tasks start uncompleted; there are no fabricated performance results.
 
+
+## Current code and operating guide (2026-11-28)
+
+The encrypted workspace now includes **代码、下载与运行**, the current **Harness 说明**, and an updated **系统总图**. The code page links to the exact source snapshot, the downloadable source archive, architecture, environment prerequisites and one common task runner for LIBERO, DexJoCo and RoboDojo. Existing stage checks, notes and attachments are preserved.
+
+Source: [CSI-PHY/CSI-ROBOT, unified-harness branch](https://github.com/CSI-PHY/CSI-ROBOT/tree/unified-harness). This is a private team code branch; GitHub repository access is separate from the website password. The existing `OCT26-Kai` branch remains a separate baseline implementation and is not overwritten. Download and execution details are in that branch's README and `docs/RUNNING.md`.
+
+The site is a publication snapshot, not a live view of the AGX worker. Use the dated status inside the workspace; historical experiment tables do not establish the latest candidate's performance.
+
 ## Open and collaborate
 
 Serve the repository root through HTTPS or localhost. Enter the separately supplied workspace password. Task checks, notes, stage ownership, dates, benchmark records, feedback and attachments are saved to encrypted browser-local IndexedDB. To share edits, use a fine-grained GitHub token scoped to this repository with Contents read/write permission: open collaboration settings, apply the token, fetch shared progress, then edit and publish. Tokens stay in page memory. The access password is not a GitHub account credential.
@@ -14,9 +23,11 @@ Research content and attachments in `data/vault.json` are AES-256-GCM encrypted 
 
 ## Host
 
-GitHub Pages can serve `main` from `/`. The repository starts private; publication never requires automatically making it public. If the organization plan does not support private-repository Pages, upgrade the plan or explicitly choose another hosting arrangement. To preview locally, run `python3 -m http.server 8000` in this directory.
+GitHub Pages can serve `main` from `/`. The website repository is public and its research payload remains encrypted. The linked source branch is private. Publishing the website does not require making the source repository public. To preview locally, run `python3 -m http.server 8000` in this directory.
 
-## Experimental interpretation
+## Historical proposal terminology
+
+The following terms belong to the earlier research proposal, not the current common flywheel. Current operation uses one shared harness/library and a fixed AGX evolution process maintained through the laptop interface.
 
 Ld is the offline closed-model harness designer; Le is a closed runtime executor/checker. C-student uses a frozen PEAR checkpoint and a PEAR-specific harness with no closed runtime model. Toy D is optional LoRA on the same PEAR-27B, evaluated with a fixed harness and a matched ordinary-SFT control. Proposed episode counts are pilot budgets, not completed runs or a statistical power guarantee. Separate model pretraining exposure from this project's dev/validation/test split. All search, repeated incumbent runs, validation, collection, training and test costs must be accounted for.
 

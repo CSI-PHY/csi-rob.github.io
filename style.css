@@ -83,3 +83,6 @@ main.wide .paper-frame{height:calc(100vh - 150px)}header{display:flex;justify-co
 .call-list td{border-top:1px solid var(--line);padding:3px 5px;vertical-align:top}
 .call-list td.call{font-family:ui-monospace,Menlo,monospace;word-break:break-all}
 .call-list tr.bad td{background:#fdf1f0}
+
+/* Documentation links wrap into readable rows on narrow screens. */
+.doc .paper-actions{flex-wrap:wrap}.doc .paper-actions .plan-link{flex:0 1 auto;max-width:100%}
