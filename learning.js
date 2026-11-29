@@ -39,13 +39,20 @@ export function mountLearning(parent, suite, taskId, decode, element, un64) {
    if(t.observed_at)card.append(el('p','本任务记录于 '+new Date(t.observed_at*1000).toLocaleString('zh-CN',{hour12:false})+(t.archived?' · 上次保存的轮次记录':''),'muted'));
    if(t.error)card.append(el('pre',JSON.stringify(t.error,null,2)));
    if(t.decision)card.append(el('p','轮次结论：'+JSON.stringify(t.decision)));
+   const detailSlot=el('div');card.append(detailSlot);
+   const fillDetails=details=>{const card=detailSlot;card.replaceChildren();
    const reports=el('details');reports.append(el('summary','子任务、诊断和修改报告'));
-   Object.entries(t.reports||{}).forEach(([role,r])=>{reports.append(el('h4',phases[role]||role),el('pre',typeof r.report==='string'?r.report:JSON.stringify(r.report)),el('pre',JSON.stringify(Object.fromEntries(Object.entries(r).filter(([k])=>k!=='report')),null,2)));});card.append(reports);
-   const select=el('select');select.setAttribute('aria-label','选择布局与实验');t.episodes.forEach(e=>{const op=el('option',`${e.tag} · ${e.complete?(e.episode.success?'成功':'未成功'):'进行中'} · ${e.calls.length} 回合`);op.value=e.id;select.append(op);});
-   const slot=el('div');const chosen=()=>t.episodes.find(e=>e.id===select.value)||t.episodes[0];
-   if(selected&&t.episodes.some(e=>e.id===selected))select.value=selected;
+   Object.entries(details.reports||{}).forEach(([role,r])=>{reports.append(el('h4',phases[role]||role),el('pre',typeof r.report==='string'?r.report:JSON.stringify(r.report)),el('pre',JSON.stringify(Object.fromEntries(Object.entries(r).filter(([k])=>k!=='report')),null,2)));});card.append(reports);
+   const select=el('select');select.setAttribute('aria-label','选择布局与实验');details.episodes.forEach(e=>{const op=el('option',`${e.tag} · ${e.complete?(e.episode.success?'成功':'未成功'):'进行中'} · ${e.calls.length} 回合`);op.value=e.id;select.append(op);});
+   const slot=el('div');const chosen=()=>details.episodes.find(e=>e.id===select.value)||details.episodes[0];
+   if(selected&&details.episodes.some(e=>e.id===selected))select.value=selected;
    select.onchange=()=>{selected=select.value;slot.replaceChildren(episodeView(chosen()));};
-   if(t.episodes.length){card.append(select,slot);slot.append(episodeView(chosen()));}else card.append(el('p','尚未产生机器人调用记录。'));
+   if(details.episodes.length){card.append(select,slot);slot.append(episodeView(chosen()));}else card.append(el('p','尚未产生机器人调用记录。'));
+   };
+   if(t.details_file){const b=el('button','查看调用、参数和关键帧','plan-link');detailSlot.append(b);
+    const expand=async()=>{b.disabled=true;b.textContent='读取这个任务的详细记录…';try{const r=await fetch(t.details_file);if(!r.ok)throw Error(r.status);fillDetails(await decode(await r.json()));}catch(e){b.disabled=false;b.textContent='读取失败，重试：'+e.message;}};
+    b.onclick=expand;if(taskId)expand();
+   }else fillDetails(t);
    box.append(card);
   });
  }
