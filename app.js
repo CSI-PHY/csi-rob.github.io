@@ -1,4 +1,4 @@
-import {mountLearning} from './learning.js?v=361.2';
+import {mountLearning} from './learning.js?v=370.video1';
 const $=s=>document.querySelector(s), enc=new TextEncoder(),dec=new TextDecoder();
 const field=(key,label,type='textarea')=>[key,label,type];
 // labels for vaults saved before stages carried their own `fields`

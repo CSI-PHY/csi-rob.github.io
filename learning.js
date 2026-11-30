@@ -5,6 +5,29 @@ export function mountLearning(parent, suite, taskId, decode, element, un64) {
  const phases={baseline:'尝试布局',review:'分析失败',audit:'检查实现',learn:'学习示范',reflect:'总结方向',design:'设计与小实验',target:'验证目标',validate:'验证候选',examine:'独立审视',complete:'本轮结束',archive:'归档'};
  const tasks=()=>value.tasks.filter(t=>(t.env?.suite===suite||(suite==='libero'&&t.env?.suite?.startsWith('libero')))&&(taskId?String(t.env.task??t.env.task_id)===taskId:!t.archived));
  const frameUrls=new Map();
+ const videoUrls=new Map();
+ function replayView(replay){
+  const panel=el('div',undefined,'learning-episode');
+  panel.append(el('h4','连续仿真回放 · '+(replay.harness_version||'记录版本')),
+   el('p',`布局 ${replay.env?.trial_id??'?'} · 原尝试${replay.original_success?'成功':'未成功'} · 回放${replay.replay_success?'成功':'未成功'} · ${replay.calls_replayed??'?'} / ${replay.calls_recorded??'?'} 次调用`),
+   el('p',`${replay.diverged_turns||0} 次调用与原记录不完全一致（比较控制步、返回结果和状态）。使用当时源码和动作重新渲染；这是诊断回放，不是原始录像。`,'muted'),el('p',replay.source_episode,'run-from'));
+  const button=el('button','加载连续回放视频','plan-link'),slot=el('div');panel.append(button,slot);
+  button.onclick=async()=>{
+   button.disabled=true;button.textContent='读取回放视频…';
+   try{
+    let url=videoUrls.get(replay.video_sha256);
+    if(!url){const response=await fetch(replay.file);if(!response.ok)throw Error(response.status);const data=await decode(await response.json());url=URL.createObjectURL(new Blob([un64(data.data)],{type:data.type}));videoUrls.set(replay.video_sha256,url);}
+    const video=el('video');video.src=url;video.controls=true;video.playsInline=true;video.preload='metadata';video.style.width='100%';video.playbackRate=.5;
+    const speed=el('select');speed.setAttribute('aria-label','回放速度');[.25,.5,1,2].forEach(n=>{const op=el('option',n+'× 速度');op.value=n;speed.append(op);});speed.value='0.5';speed.onchange=()=>video.playbackRate=Number(speed.value);
+    const original=el('a','单独打开视频');original.href=url;original.target='_blank';original.rel='noopener';
+    const jump=el('div',undefined,'learning-keyframes');
+    (replay.timeline||[]).forEach(c=>{if(c.start_seconds==null)return;const b=el('button',`T${c.turn+1} ${c.function}${c.differences?.length?' · 有偏差':''}`,'plan-link');b.onclick=()=>{video.currentTime=c.start_seconds;video.pause();};jump.append(b);});
+    const details=el('details');details.append(el('summary','逐调用回放对照与偏差'),el('pre',JSON.stringify(replay.timeline||[],null,2)));
+    slot.replaceChildren(video,speed,original,jump,details);button.remove();
+   }catch(e){button.disabled=false;button.textContent='重试读取视频：'+e.message;}
+  };
+  return panel;
+ }
  async function showFrame(frame, slot){
   slot.replaceChildren(el('p','读取原始输入帧…'));
   try{let url=frameUrls.get(frame.sha256);if(!url){const res=await fetch(frame.file);if(!res.ok)throw Error(res.status);const data=await decode(await res.json());url=URL.createObjectURL(new Blob([un64(data.data)],{type:data.type}));frameUrls.set(frame.sha256,url);}
@@ -16,7 +39,7 @@ export function mountLearning(parent, suite, taskId, decode, element, un64) {
  function episodeView(ep){
   const panel=el('div',undefined,'learning-episode'),meta=ep.episode||{};
   panel.append(el('p',`${ep.tag} · ${meta.complete===false?'进行中':ep.complete?(meta.success?'整局成功':'整局未成功'):'进行中，尚无最终判定'} · 布局 ${meta.env?.trial_id??'?'} · ${meta.model||'见完成后的模型记录'} · v${meta.harness_version||'?'} · ${meta.executed_steps??'?'} / ${meta.step_budget??'?'} 控制步${meta.budget_scale>1?' · 扩预算 ×'+meta.budget_scale:''}`));
-  if(meta.end_reason)panel.append(el('p','结束原因：'+meta.end_reason,'muted'));
+  if(meta.end_reason)panel.append(el('p','结束原因：'+meta.end_reason+(meta.success?' · 官方判定成功':meta.step_budget&&meta.executed_steps>=meta.step_budget?' · 控制步已耗尽（不等于已证明预算不足）':''),'muted'));
   panel.append(el('p',ep.path,'run-from'));
   const frameSlot=el('div',undefined,'learning-frame'),selectors=el('div',undefined,'learning-keyframes');
   ep.keyframes.forEach(f=>{const b=el('button',`T${f.turn+1} ${f.camera.replace('cam_','')}`,'plan-link');b.onclick=()=>showFrame(f,frameSlot);selectors.append(b);});
@@ -25,11 +48,11 @@ export function mountLearning(parent, suite, taskId, decode, element, un64) {
   const table=el('table'),body=el('tbody');
   ep.calls.forEach(c=>{const tr=el('tr',undefined,c.result?.ok===false?'bad':'');
    const action=el('details'),summary=el('summary',`${c.action?.function||'(无有效调用)'} · ${c.steps||0} 步`);action.append(summary,el('pre',JSON.stringify(c.action,null,2)),el('pre',JSON.stringify(c.result??c.error??null,null,2)));
-   const td=el('td');td.append(action);tr.append(el('td','T'+(c.turn+1)),td,el('td',c.result?.ok===true?'✓':c.result?.ok===false?'✗':'—'));body.append(tr);});
+   const td=el('td');td.append(action);tr.append(el('td','T'+(c.turn+1)),td,el('td',c.result?.episode_ended?'环境已结束，查整局判定':c.result?.ok===true?'✓':c.result?.ok===false?'✗':'—'));body.append(tr);});
   table.append(body);details.append(table);panel.append(details);return panel;
  }
  function draw(){
-  box.replaceChildren();const header=el('div',undefined,'panel-title'),refresh=el('button','刷新学习状态','plan-link');refresh.onclick=load;
+  box.replaceChildren();const header=el('div',undefined,'panel-title'),refresh=el('button','刷新学习状态','plan-link');refresh.onclick=()=>load(true);
   header.append(el('h3','当前学习与关键帧'),refresh);box.append(header);
   if(!value){box.append(el('p','尚未取得学习快照。'));return;}
   const age=Date.now()/1000-value.captured_at;
@@ -41,6 +64,7 @@ export function mountLearning(parent, suite, taskId, decode, element, un64) {
    if(t.decision)card.append(el('p','轮次结论：'+JSON.stringify(t.decision)));
    const detailSlot=el('div');card.append(detailSlot);
    const fillDetails=details=>{const card=detailSlot;card.replaceChildren();
+   (details.replays||[]).forEach(replay=>card.append(replayView(replay)));
    const reports=el('details');reports.append(el('summary','子任务、诊断和修改报告'));
    Object.entries(details.reports||{}).forEach(([role,r])=>{reports.append(el('h4',phases[role]||role),el('pre',typeof r.report==='string'?r.report:JSON.stringify(r.report)),el('pre',JSON.stringify(Object.fromEntries(Object.entries(r).filter(([k])=>k!=='report')),null,2)));});card.append(reports);
    const select=el('select');select.setAttribute('aria-label','选择布局与实验');details.episodes.forEach(e=>{const op=el('option',`${e.tag} · ${e.complete?(e.episode.success?'成功':'未成功'):'进行中'} · ${e.calls.length} 回合`);op.value=e.id;select.append(op);});
@@ -56,11 +80,11 @@ export function mountLearning(parent, suite, taskId, decode, element, un64) {
    box.append(card);
   });
  }
- async function load(){
+ async function load(force=false){
   try{const response=await fetch('data/learning.json',{cache:'no-store'});if(!response.ok)throw Error(response.status);const next=await decode(await response.json());
-   if(!box.isConnected)return;if(!value||value.captured_at!==next.captured_at){value=next;draw();}
+   if(!box.isConnected)return;if(!value||value.captured_at!==next.captured_at){value=next;if(force||!box.querySelector('video'))draw();}else if(force)draw();
   }catch(e){if(!value)box.replaceChildren(el('p','学习快照暂不可用：'+e.message));}
-  clearTimeout(timer);timer=setTimeout(()=>{if(box.isConnected)load();else{frameUrls.forEach(u=>URL.revokeObjectURL(u));}},60000);
+  clearTimeout(timer);timer=setTimeout(()=>{if(box.isConnected)load();else{frameUrls.forEach(u=>URL.revokeObjectURL(u));videoUrls.forEach(u=>URL.revokeObjectURL(u));}},60000);
  }
  box.append(el('p','读取当前学习状态…'));load();
 }
