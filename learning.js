@@ -6,34 +6,50 @@ export function mountLearning(parent, suite, taskId, decode, element, un64) {
  const tasks=()=>value.tasks.filter(t=>(t.env?.suite===suite||(suite==='libero'&&t.env?.suite?.startsWith('libero')))&&(taskId?String(t.env.task??t.env.task_id)===taskId:!t.archived));
  const frameUrls=new Map();
  const videoUrls=new Map();
+ const replayControllers=new Map();
+ const cameraName=c=>({cam_head:'头部相机',cam_left_wrist:'左腕相机',cam_right_wrist:'右腕相机'}[c]||c);
  function replayView(replay){
   const panel=el('div',undefined,'learning-episode');
   panel.append(el('h4','连续仿真回放 · '+(replay.harness_version||'记录版本')),
    el('p',`布局 ${replay.env?.trial_id??'?'} · 原尝试${replay.original_success?'成功':'未成功'} · 回放${replay.replay_success?'成功':'未成功'} · ${replay.calls_replayed??'?'} / ${replay.calls_recorded??'?'} 次调用`),
    el('p',`${replay.diverged_turns||0} 次调用与原记录不完全一致（比较控制步、返回结果和状态）。使用当时源码和动作重新渲染；这是诊断回放，不是原始录像。`,'muted'),el('p',replay.source_episode,'run-from'));
   const button=el('button','加载连续回放视频','plan-link'),slot=el('div');panel.append(button,slot);
-  button.onclick=async()=>{
+  let video,loading;
+  const loadVideo=()=>{
+   if(video)return Promise.resolve(video);
+   if(loading)return loading;
+   loading=(async()=>{
    button.disabled=true;button.textContent='读取回放视频…';
    try{
     let url=videoUrls.get(replay.video_sha256);
     if(!url){const response=await fetch(replay.file);if(!response.ok)throw Error(response.status);const data=await decode(await response.json());url=URL.createObjectURL(new Blob([un64(data.data)],{type:data.type}));videoUrls.set(replay.video_sha256,url);}
-    const video=el('video');video.src=url;video.controls=true;video.playsInline=true;video.preload='metadata';video.style.width='100%';video.playbackRate=.5;
-    const speed=el('select');speed.setAttribute('aria-label','回放速度');[.25,.5,1,2].forEach(n=>{const op=el('option',n+'× 速度');op.value=n;speed.append(op);});speed.value='0.5';speed.onchange=()=>video.playbackRate=Number(speed.value);
+    const player=el('video');player.src=url;player.controls=true;player.playsInline=true;player.preload='metadata';player.style.width='100%';player.playbackRate=.5;
+    const speed=el('select');speed.setAttribute('aria-label','回放速度');[.25,.5,1,2].forEach(n=>{const op=el('option',n+'× 速度');op.value=n;speed.append(op);});speed.value='0.5';speed.onchange=()=>player.playbackRate=Number(speed.value);
     const original=el('a','单独打开视频');original.href=url;original.target='_blank';original.rel='noopener';
     const jump=el('div',undefined,'learning-keyframes');
-    (replay.timeline||[]).forEach(c=>{if(c.start_seconds==null)return;const b=el('button',`T${c.turn+1} ${c.function}${c.differences?.length?' · 有偏差':''}`,'plan-link');b.onclick=()=>{video.currentTime=c.start_seconds;video.pause();};jump.append(b);});
+    (replay.timeline||[]).forEach(c=>{if(c.start_seconds==null)return;const b=el('button',`第${c.turn+1}次 · ${c.function}${c.differences?.length?' · 有偏差':''}`,'plan-link');b.onclick=()=>seek(c);jump.append(b);});
     const details=el('details');details.append(el('summary','逐调用回放对照与偏差'),el('pre',JSON.stringify(replay.timeline||[],null,2)));
-    slot.replaceChildren(video,speed,original,jump,details);button.remove();
-   }catch(e){button.disabled=false;button.textContent='重试读取视频：'+e.message;}
+    slot.replaceChildren(player,speed,original,el('p','逐调用回放：点击跳到该次动作的起点；播放后可查看执行过程及结果。T 是调用编号，不是控制步或视频帧号。','muted'),jump,details);button.remove();video=player;return player;
+   }catch(e){button.disabled=false;button.textContent='重试读取视频：'+e.message;throw e;}
+   finally{loading=null;}
+   })();return loading;
   };
+  const seek=async c=>{
+   try{const player=await loadVideo();
+    if(player.readyState<1)await new Promise((resolve,reject)=>{const done=()=>{player.removeEventListener('loadedmetadata',ok);player.removeEventListener('error',bad);};const ok=()=>{done();resolve();};const bad=()=>{done();reject(Error('视频无法解码'));};player.addEventListener('loadedmetadata',ok);player.addEventListener('error',bad);});
+    player.currentTime=c.start_seconds;player.pause();panel.scrollIntoView({block:'start',behavior:'smooth'});
+   }catch(e){slot.append(el('p','跳转失败：'+e.message));}
+  };
+  replayControllers.set(replay.source_episode,{timeline:replay.timeline||[],seek});
+  button.onclick=()=>loadVideo().catch(()=>{});
   return panel;
  }
  async function showFrame(frame, slot){
   slot.replaceChildren(el('p','读取原始输入帧…'));
   try{let url=frameUrls.get(frame.sha256);if(!url){const res=await fetch(frame.file);if(!res.ok)throw Error(res.status);const data=await decode(await res.json());url=URL.createObjectURL(new Blob([un64(data.data)],{type:data.type}));frameUrls.set(frame.sha256,url);}
-   const img=el('img');img.src=url;img.alt=`回合 ${frame.turn+1} 调用前 · ${frame.camera}`;
+   const img=el('img');img.src=url;img.alt=`第${frame.turn+1}次调用前 · ${cameraName(frame.camera)}`;
    const link=el('a','打开原尺寸图片');link.href=url;link.target='_blank';link.rel='noopener';
-   slot.replaceChildren(el('p',`${img.alt} · ${frame.pixels.join('×')} · 保存的原始输入 PNG（旧桥接此前经过 JPEG 压缩）`,'muted'),img,link);
+   slot.replaceChildren(el('p',`${img.alt}${frame.turn>0?'（第'+frame.turn+'次执行后的观测）':'（初始观测）'} · ${frame.pixels.join('×')} · 保存的原始输入 PNG（旧桥接此前经过 JPEG 压缩）`,'muted'),img,link);
   }catch(e){slot.replaceChildren(el('p','读取图片失败：'+e.message));}
  }
  function episodeView(ep){
@@ -42,16 +58,24 @@ export function mountLearning(parent, suite, taskId, decode, element, un64) {
   if(meta.end_reason)panel.append(el('p','结束原因：'+meta.end_reason+(meta.success?' · 官方判定成功':meta.step_budget&&meta.executed_steps>=meta.step_budget?' · 控制步已耗尽（不等于已证明预算不足）':''),'muted'));
   panel.append(el('p',ep.path,'run-from'));
   const frameSlot=el('div',undefined,'learning-frame'),selectors=el('div',undefined,'learning-keyframes');
-  ep.keyframes.forEach(f=>{const b=el('button',`T${f.turn+1} ${f.camera.replace('cam_','')}`,'plan-link');b.onclick=()=>showFrame(f,frameSlot);selectors.append(b);});
-  panel.append(el('p',ep.keyframes.length?'关键帧：起始、最近状态、最近失败及下一回合。画面在对应调用之前；下一回合才反映执行后的状态。':'追踪页只同步本任务最近两局的原始关键帧；这一局保留完整调用，历史视频见下方。','muted'),selectors,frameSlot);
+  ep.keyframes.forEach(f=>{const b=el('button',`第${f.turn+1}次调用前 · ${cameraName(f.camera)}`,'plan-link');b.onclick=()=>showFrame(f,frameSlot);selectors.append(b);});
+  const frameTurns=new Set(ep.keyframes.map(f=>f.turn));
+  panel.append(el('p',ep.keyframes.length?`抽选原始观测：${ep.calls.length} 次调用中展示 ${frameTurns.size} 个调用时刻、${ep.keyframes.length} 张图片。选取起始、最近状态、最近失败及其下一次观测，编号跳跃不代表缺少调用。图片均在该次调用之前；同编号的不同相机属于同一时刻。`:'这一局未同步原始观测图片，完整调用仍在下方；有连续回放时可逐调用查看。','muted'),selectors,frameSlot);
   const details=el('details',undefined,'call-list');details.open=true;details.append(el('summary',`${ep.calls.length} 次调用：函数、完整参数与结果`));
   const table=el('table'),body=el('tbody');
   ep.calls.forEach(c=>{const tr=el('tr',undefined,c.result?.ok===false?'bad':'');
    const action=el('details'),summary=el('summary',`${c.action?.function||'(无有效调用)'} · ${c.steps||0} 步`);action.append(summary,el('pre',JSON.stringify(c.action,null,2)),el('pre',JSON.stringify(c.result??c.error??null,null,2)));
+   const frames=ep.keyframes.filter(f=>f.turn===c.turn),views=el('div',undefined,'learning-keyframes');
+   frames.forEach(f=>{const b=el('button','调用前原图 · '+cameraName(f.camera),'plan-link');b.onclick=()=>{showFrame(f,frameSlot);frameSlot.scrollIntoView({block:'center',behavior:'smooth'});};views.append(b);});
+   const replay=replayControllers.get(ep.path),clip=replay?.timeline.find(x=>x.turn===c.turn&&x.start_seconds!=null);
+   if(clip){const b=el('button','查看第'+(c.turn+1)+'次动作回放','plan-link');b.onclick=()=>replay.seek(clip);views.append(b);}
+   if(!frames.length)views.append(el('span','此调用的原图未同步；调用记录完整。','muted'));
+   if(views.childNodes.length)action.append(views);
    const td=el('td');td.append(action);tr.append(el('td','T'+(c.turn+1)),td,el('td',c.result?.episode_ended?'环境已结束，查整局判定':c.result?.ok===true?'✓':c.result?.ok===false?'✗':'—'));body.append(tr);});
   table.append(body);details.append(table);panel.append(details);return panel;
  }
  function draw(){
+  replayControllers.clear();
   box.replaceChildren();const header=el('div',undefined,'panel-title'),refresh=el('button','刷新学习状态','plan-link');refresh.onclick=()=>load(true);
   header.append(el('h3','当前学习与关键帧'),refresh);box.append(header);
   if(!value){box.append(el('p','尚未取得学习快照。'));return;}
