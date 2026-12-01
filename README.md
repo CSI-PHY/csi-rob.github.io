@@ -32,3 +32,9 @@ The following terms belong to the earlier research proposal, not the current com
 Ld is the offline closed-model harness designer; Le is a closed runtime executor/checker. C-student uses a frozen PEAR checkpoint and a PEAR-specific harness with no closed runtime model. Toy D is optional LoRA on the same PEAR-27B, evaluated with a fixed harness and a matched ordinary-SFT control. Proposed episode counts are pilot budgets, not completed runs or a statistical power guarantee. Separate model pretraining exposure from this project's dev/validation/test split. All search, repeated incumbent runs, validation, collection, training and test costs must be accounted for.
 
 Paper citation/star figures are a dated 2026-11-23 snapshot, not live counters. The encryption password must be provided separately. Changing it requires re-encrypting the vault and migrating backups.
+
+## Publication status — 2026-12-01
+
+Historical videos were withdrawn because the old harness used simulator-only information. Retained records and scores are historical audit material, not sensor-only evidence. `publication.json` pauses legacy publishers; `publication.js` blocks video playback and removes stale video attachments/references from browser vaults. Do not remove this pause without a provenance review. Current harness baseline: 6.1.0. The SAM 3.1 position ablation at f7a9d565 is still partly GT-assisted, not a sensor-only release.
+
+The 308 encrypted video payloads formerly in data/videos, data/runs and data/replay_videos were backed up outside the published tree before removal. Git history has not been rewritten. Calls, keyframes, comments and research notes remain for diagnosis.

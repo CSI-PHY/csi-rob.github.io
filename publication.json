@@ -1,0 +1,11 @@
+{
+  "version": "2026-12-01.1",
+  "videos_withdrawn": true,
+  "legacy_publishers_paused": true,
+  "reason": "Historical results used simulator-only information and are not sensor-only evidence.",
+  "harness_version": "6.1.0",
+  "sensor_only_release": false,
+  "sam_position_branch": "sy77777en/libero-sam31-position",
+  "sam_position_commit": "f7a9d56519f73bdee4ae5d6a8dd93c89bc7c1692",
+  "sam_position_classification": "partial_gt_position_ablation"
+}
