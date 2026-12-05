@@ -7,5 +7,14 @@
   "sensor_only_release": false,
   "sam_position_branch": "sy77777en/libero-sam31-position",
   "sam_position_commit": "f7a9d56519f73bdee4ae5d6a8dd93c89bc7c1692",
-  "sam_position_classification": "partial_gt_position_ablation"
+  "sam_position_classification": "partial_gt_position_ablation",
+  "sensor_only_pages": [
+    {
+      "id": "dexjoco_reflection_20261205",
+      "added": "2026-12-05",
+      "harness_version": "7.6.4",
+      "classification": "sensor-only-v7",
+      "note": "Asked for by the user on 2026-12-05: recordings of DexJoCo episodes run with RGB-D and encoders only, next to the benchmark's official demonstrations. The legacy publishers stay paused and the historical videos stay withdrawn."
+    }
+  ]
 }
