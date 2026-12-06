@@ -15,6 +15,13 @@
       "harness_version": "7.6.4",
       "classification": "sensor-only-v7",
       "note": "Asked for by the user on 2026-12-05: recordings of DexJoCo episodes run with RGB-D and encoders only, next to the benchmark's official demonstrations. The legacy publishers stay paused and the historical videos stay withdrawn."
+    },
+    {
+      "id": "robodojo_runs_20261205",
+      "added": "2026-12-05",
+      "harness_version": "7.6.6 to 7.6.10",
+      "classification": "sensor-only-v7",
+      "note": "Asked for by the user on 2026-12-05: the 19 RoboDojo tasks of the learning set, one or two episodes each, what the cameras showed before every call and the calls. Episodes run with RGB-D and encoders only. The legacy publishers stay paused and the historical videos stay withdrawn."
     }
   ]
 }
