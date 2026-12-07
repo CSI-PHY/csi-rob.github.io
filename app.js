@@ -146,7 +146,7 @@ $('#export').onclick=async()=>download(JSON.stringify(await seal(state)),'csi-ro
 // video is a sealed file of its own, fetched when its tile is opened. Comments are kept in data/comments.json of the
 // repository, sealed with the workspace's key and written through GitHub's API with the collaborator's token.
 let gallery=null,gallerySuite=null,galleryTask=null,galleryFilter='all',comments=null,commentsSha=null;
-function galleryRoute(){const parts=location.hash.slice(1).split('/').map(decodeURIComponent);if(parts[0]!=='runs')return;view='gallery';gallerySuite=parts[1]||'robodojo';galleryTask=parts[2]||null;}
+function galleryRoute(){const parts=location.hash.slice(1).split('/').map(decodeURIComponent);if(parts[0]==='paper'&&parts[1]){view='paper';paperId=parts[1];return;}if(parts[0]!=='runs')return;view='gallery';gallerySuite=parts[1]||'robodojo';galleryTask=parts[2]||null;}
 galleryRoute();
 addEventListener('hashchange',()=>{galleryRoute();if(state)render();});
 const runUrls=new Map(),drafts=new Map();

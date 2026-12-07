@@ -23,5 +23,13 @@
       "classification": "sensor-only-v7",
       "note": "Asked for by the user on 2026-12-05: the 19 RoboDojo tasks of the learning set, one or two episodes each, what the cameras showed before every call and the calls. Episodes run with RGB-D and encoders only. The legacy publishers stay paused and the historical videos stay withdrawn."
     }
+  ],
+  "research_pages": [
+    {
+      "id": "jev_architecture",
+      "added": "2026-12-06",
+      "classification": "untrained_architecture_and_latency_only",
+      "note": "User-requested architecture document; no legacy videos or results restored."
+    }
   ]
 }
