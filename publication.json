@@ -31,5 +31,25 @@
       "classification": "untrained_architecture_and_latency_only",
       "note": "User-requested architecture document; no legacy videos or results restored."
     }
+  ],
+  "info_pages": [
+    {
+      "id": "overview",
+      "added": "2026-12-07",
+      "classification": "diagram_no_episode_recordings",
+      "note": "Asked for by the user on 2026-12-06: the project's latest diagram as its own page. No recordings; the legacy publishers stay paused."
+    },
+    {
+      "id": "benchmarks",
+      "added": "2026-12-07",
+      "classification": "index_no_episode_recordings",
+      "note": "Asked for by the user on 2026-12-06: one page for all benchmarks, leading to LIBERO, DexJoCo and RoboDojo. Links only."
+    },
+    {
+      "id": "benchmarks_libero",
+      "added": "2026-12-07",
+      "classification": "table_no_episode_recordings",
+      "note": "Asked for by the user on 2026-12-06: LIBERO's own page. A table of which LIBERO-10 tasks the sensor-only mechanism records as solved; no recordings."
+    }
   ]
 }
