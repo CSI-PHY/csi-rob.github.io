@@ -62,8 +62,8 @@
       "added": "2026-12-08",
       "classification": "public_dataset_download_index",
       "note": "User-requested link and download guide for the public yuzhench/jev snapshot. No vault or historical media was restored.",
-      "hf_commit": null,
-      "upload_status_at_publication": "uploading"
+      "hf_commit": "a9ac7d174e232091d99f37413e1ca220e488731f",
+      "upload_status_at_publication": "published_and_verified"
     }
   ]
 }

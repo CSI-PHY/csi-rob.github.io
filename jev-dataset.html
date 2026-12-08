@@ -18,7 +18,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;v
 <nav class="top" aria-label="页面导航"><a class="brand" href="./">CSI · ROBOT</a><a href="./#paper/jev_architecture">查看 Jev 架构</a></nav>
 <header><div class="tag">PUBLIC DATASET · 2026-12-08 SNAPSHOT</div><h1>Jev 数据集下载</h1>
 <p class="lead">LIBERO 实验的图像、上下文、函数调用和执行记录。先用于普通动作 SFT，再进一步研究 Jev 的选项训练。HF 仓库为公开仓库，发布后的文件无需工作区密码或 Hugging Face 登录即可下载。</p>
-<p class="note" id="upload-status" role="status" aria-live="polite">正在上传：本批次 325 局已打包，文件还未全部发布。可先分享或收藏本页；上传完成后刷新此页会显示可下载状态。</p>
+<p class="note" id="upload-status" data-ready="true" role="status" aria-live="polite">已上传并完成公开下载核验。可以直接下载。</p>
 <div class="actions"><a class="button primary" href="https://huggingface.co/datasets/yuzhench/jev" target="_blank" rel="noopener">在 Hugging Face 打开</a><a class="button" href="https://huggingface.co/datasets/yuzhench/jev/tree/main/episodes" target="_blank" rel="noopener">按任务浏览文件</a><a class="button" href="#download">下载方法</a></div></header>
 <div class="stats" aria-label="本批次已打包的数据规模">
 <div class="stat"><strong>325</strong><span>已完成实验</span></div>
@@ -78,7 +78,7 @@ for sample in iter_sft(archive):
 <li>是否监督输出 note，以及学生部署时如何维持短记忆。原始 note 已保留。</li>
 <li>使用所选 PEAR 模板检查序列长度和 loss mask；只对 assistant completion 计算训练损失。</li>
 </ul><p>图片完整解码、原输入／标签／实际调用一致性及图文消息重建已通过。尚未开训，尚未执行所选训练器的 tokenization／loss-mask 验收。数据许可尚未指定。</p></section>
-<footer><p>数据快照：2026-12-08T06:25:28.817347+00:00<br><a href="https://huggingface.co/datasets/yuzhench/jev/commits/main">查看 HF 发布记录</a><br>公开仓库链接已验证；完整数据上传及匿名下载核验仍在进行。</p><a href="./">返回团队工作台</a></footer>
+<footer><p>数据快照：2026-12-08T06:25:28.817347+00:00<br><a href="https://huggingface.co/datasets/yuzhench/jev/commit/a9ac7d174e232091d99f37413e1ca220e488731f">HF 提交：a9ac7d174e232091d99f37413e1ca220e488731f</a><br>已验证公开访问、全部文件的大小与哈希，以及匿名下载。</p><a href="./">返回团队工作台</a></footer>
 </main>
 <script>
 // A pending share page notices the atomic HF publication without another login.
