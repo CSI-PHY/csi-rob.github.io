@@ -56,6 +56,14 @@
       "added": "2026-12-08",
       "classification": "diagram_with_one_turn_of_a_sensor_only_episode",
       "note": "Asked for by the user on 2026-12-08: what one call of the execution model is made of (input, call, output, execution, what is carried on), as its own page. Its numbers and its three camera frames are one turn of a pour_liquid_into_cup episode run with RGB-D and encoders only (harness 7.14.3); no episode recording. The legacy publishers stay paused."
+    },
+    {
+      "id": "jev_dataset",
+      "added": "2026-12-08",
+      "classification": "public_dataset_download_index",
+      "note": "User-requested link and download guide for the public yuzhench/jev snapshot. No vault or historical media was restored.",
+      "hf_commit": null,
+      "upload_status_at_publication": "uploading"
     }
   ]
 }

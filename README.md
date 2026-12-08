@@ -1,5 +1,16 @@
 # CSI Robot Research Workspace
 
+## Public Jev data (2026-12-08)
+
+[Download guide](https://csi-phy.github.io/csi-rob.github.io/jev-dataset.html) ·
+[Hugging Face: yuzhench/jev](https://huggingface.co/datasets/yuzhench/jev).
+The prepared snapshot contains 325 completed episodes (294 successful, 31 failed)
+and 2,956 validated ordinary-action SFT samples. See the guide for upload status.
+Files are organized by suite,
+task, simulator seed, initial-layout index and attempt. The guide is accessible
+without the workspace password and linked from both sign-in and the sidebar.
+The encrypted vault and historical-video withdrawal remain unchanged.
+
 A password-encrypted research task board based on the CSI World workspace. Eight stages cover benchmark selection, model baselines, three harness toy experiments, optional PEAR LoRA training, held-out evaluation, and reporting. Since 2026-11-23 a proof of concept comes first in the sidebar: a plan page ("详细计划") and six steps with 19 tasks (PEAR and Opus native baselines, a harness written by the large model, harness iteration for PEAR on 3 tasks, then 10 tasks). The plan page lists, for every point of the plan, the tasks that carry it out, and each task links back to its point. Results are listed under their step: each episode has a video (an encrypted attachment in the vault) and a step-by-step record of every model call (input text and frames, reasoning, answer, action, execution) kept in an encrypted file of its own under `data/episodes/`, fetched and decrypted when the episode is opened. Since 2026-11-24 the plan page opens with one table of results over the ten LIBERO-Long tasks, a page "Harness 说明" describes the function library, its versions, how it is improved and the record of each improvement round, each step's episodes are folded into one list, and an episode's video is an encrypted file of its own under `data/videos/`, fetched when asked for (the vault itself no longer holds videos). The site's content is generated from the result files by `poc/site_tools/publish.py` of the project. Since 2026-11-25 the sidebar opens with "Research Proposal": the two-page proposal as a PDF, kept as an encrypted file under `data/files/`, decrypted and shown in the page when opened, with buttons to open it in a tab or download it. The original eight stages follow unchanged, folded under "完整计划". The vault contains 76 actionable tasks (19 proof-of-concept, 57 original), each with a completion criterion. All experimental tasks start uncompleted; there are no fabricated performance results.
 
 

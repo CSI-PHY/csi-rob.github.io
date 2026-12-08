@@ -93,3 +93,5 @@ main.wide .paper-frame{height:calc(100vh - 150px)}header{display:flex;justify-co
 .learning-episode table{min-width:0}.gallery h3,.gallery h4{overflow-wrap:anywhere}.task-top>div{min-width:0}
 
 .withdrawal-notice{border:1px solid #bc783c;background:#fff5e8;color:#653809;border-radius:8px;padding:14px 18px;margin:12px 0;line-height:1.65;overflow-wrap:anywhere}
+
+.dataset-nav-link{display:block;margin-top:14px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;color:var(--green);font-weight:650;text-decoration:none}.dataset-nav-link:hover{border-color:var(--green);background:#f3f7f6}.public-data-link a{color:var(--green);font-weight:600}

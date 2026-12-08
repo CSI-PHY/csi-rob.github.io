@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jev 数据集下载 · CSI Robot</title>
+<style>
+:root{color-scheme:light;--ink:#19334e;--muted:#597087;--line:#dce6ee;--blue:#2364a9;--bg:#f4f7fb}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1050px;margin:auto;padding:34px 28px 70px}a{color:var(--blue);text-underline-offset:3px}
+.top{display:flex;justify-content:space-between;gap:20px;font-size:14px;margin-bottom:38px}.brand{font-weight:750;letter-spacing:2px;text-decoration:none}
+.tag{color:var(--blue);font-size:13px;letter-spacing:1px;font-weight:650}h1{font-size:clamp(30px,5vw,48px);line-height:1.2;margin:10px 0 18px}
+h2{font-size:22px;margin:0 0 14px}h3{font-size:17px;margin:24px 0 8px}p{margin:0 0 14px}.lead{max-width:800px;font-size:18px;color:var(--muted)}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}.button{display:inline-block;border:1px solid var(--blue);border-radius:8px;padding:10px 18px;font-weight:600;text-decoration:none;background:white}.button.primary{background:var(--blue);color:white}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:30px 0}.stat,section{background:white;border:1px solid var(--line);border-radius:12px}.stat{padding:18px}.stat strong{display:block;font-size:29px;line-height:1.3}.stat span,.muted{color:var(--muted)}
+section{padding:26px;margin:20px 0}pre{background:#eff4fa;border:1px solid var(--line);border-radius:8px;padding:16px;overflow:auto;font:14px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.91em}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{text-align:left;vertical-align:top;padding:12px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}td:first-child{width:32%;overflow-wrap:anywhere}tbody tr:last-child td{border-bottom:0}.scroll{overflow-x:auto}
+.note{border-left:3px solid #7aa5d0;padding-left:16px;color:var(--muted)}footer{font-size:13px;color:var(--muted);overflow-wrap:anywhere}li{margin-bottom:7px}a:focus-visible{outline:3px solid #8ab6e5;outline-offset:3px}
+@media(max-width:650px){main{padding:22px 16px 45px}.stats{grid-template-columns:repeat(2,1fr);gap:10px}.stat{padding:14px}.stat strong{font-size:25px}section{padding:18px}.top{margin-bottom:28px}td:first-child{width:38%}}
+</style></head><body><main>
+<nav class="top" aria-label="页面导航"><a class="brand" href="./">CSI · ROBOT</a><a href="./#paper/jev_architecture">查看 Jev 架构</a></nav>
+<header><div class="tag">PUBLIC DATASET · 2026-12-08 SNAPSHOT</div><h1>Jev 数据集下载</h1>
+<p class="lead">LIBERO 实验的图像、上下文、函数调用和执行记录。先用于普通动作 SFT，再进一步研究 Jev 的选项训练。HF 仓库为公开仓库，发布后的文件无需工作区密码或 Hugging Face 登录即可下载。</p>
+<p class="note" id="upload-status" role="status" aria-live="polite">正在上传：本批次 325 局已打包，文件还未全部发布。可先分享或收藏本页；上传完成后刷新此页会显示可下载状态。</p>
+<div class="actions"><a class="button primary" href="https://huggingface.co/datasets/yuzhench/jev" target="_blank" rel="noopener">在 Hugging Face 打开</a><a class="button" href="https://huggingface.co/datasets/yuzhench/jev/tree/main/episodes" target="_blank" rel="noopener">按任务浏览文件</a><a class="button" href="#download">下载方法</a></div></header>
+<div class="stats" aria-label="本批次已打包的数据规模">
+<div class="stat"><strong>325</strong><span>已完成实验</span></div>
+<div class="stat"><strong>294</strong><span>成功实验</span></div>
+<div class="stat"><strong>2,956</strong><span>通过核验的 SFT 调用</span></div>
+<div class="stat"><strong>2.50 GB</strong><span>完整快照</span></div></div>
+<section><h2>内容与使用范围</h2><p>教师为 GPT-6.2 Sol high。每次调用独立，输入保留完整的有界上下文、原始 system／工具说明和当时的相机图片；SFT 输出是 <code>{function, args}</code>，不含 thinking，连续参数没有离散化或舍入。</p>
+<p>共 294 局成功、31 局失败，包含 10,842 张输入图片和 325 段视频。失败实验与被拒绝的动作保留作分析资料，不作为正样本。另有 2 局证据冲突已排除。</p>
+<p class="note">这是注明时间的固定快照，采集仍在继续。历史 harness 7.5.2／7.6.0 分别标记；新采集冻结在 7.6.0。数据完整性通过不等于每个动作最优，也不代表 PEAR 已训练或 Jev 已标注完成。</p></section>
+<section><h2>按 task、seed、布局和尝试编号组织</h2>
+<pre>episodes/
+  libero_10/
+    task_000/
+      seed_7/
+        layout_00/
+          attempt_01.tar
+          attempt_02.tar
+          ...</pre>
+<p><code>seed_7</code> 是仿真随机种子。<code>layout_00</code> 是 LIBERO 初始状态数组的索引，也就是原记录中的 <code>trial_id</code>；它不是随机 seed。<code>attempt_01</code> 是该布局的第 1 次尝试。task／layout 从 0 编号，attempt 从 1 编号。</p>
+<p>四个 suite 分别保存：<code>libero_10</code>、<code>libero_spatial</code>、<code>libero_object</code>、<code>libero_goal</code>。</p>
+<div class="scroll"><table><thead><tr><th>每次尝试内的文件</th><th>内容</th></tr></thead><tbody>
+<tr><td><code>episode.json</code></td><td>任务指令、seed、layout、attempt、模型与 harness 版本、实验结果。</td></tr>
+<tr><td><code>sft.jsonl</code></td><td>通过检查的训练候选；一行一次调用，包含完整图文 messages。失败局此文件为空。</td></tr>
+<tr><td><code>frames/</code></td><td>调用前的原始 PNG 图片，保留相机名称与顺序。</td></tr>
+<tr><td><code>system_prompt.txt</code><br><code>calls.jsonl</code></td><td>原始 system 与所有调用的分析记录；短记忆 note 保留在调用记录中。</td></tr>
+<tr><td><code>video.mp4</code><br><code>native_actions.jsonl</code><br><code>evaluation.json</code></td><td>视频、底层动作与事后评价，用于复核和分析。评价不进入执行模型输入。</td></tr>
+<tr><td><code>checksums.json</code></td><td>包内文件的 SHA256，供下载后核验。</td></tr>
+</tbody></table></div>
+<p class="muted">仓库根目录还有逐局清单 <code>manifest.jsonl</code>、统计 <code>dataset_summary.json</code>、排除清单及 <code>SHA256SUMS</code>。</p></section>
+<section id="download"><h2>下载与读取</h2><h3>下载完整数据</h3>
+<pre>pip install huggingface_hub
+hf download yuzhench/jev --repo-type dataset --local-dir jev</pre>
+<h3>只下载一个 task／布局／尝试</h3>
+<pre>from huggingface_hub import snapshot_download
+
+snapshot_download(
+    repo_id="yuzhench/jev",
+    repo_type="dataset",
+    local_dir="jev",
+    allow_patterns=[
+        "episodes/libero_10/task_000/seed_7/layout_00/attempt_01.tar",
+        "load_sft.py", "manifest.jsonl", "dataset_summary.json",
+    ],
+)</pre>
+<h3>还原普通 SFT 图文输入</h3>
+<pre>import sys
+sys.path.insert(0, "jev")
+from load_sft import iter_sft
+
+archive = "jev/episodes/libero_10/task_000/seed_7/layout_00/attempt_01.tar"
+for sample in iter_sft(archive):
+    messages = sample["messages"]  # system + user(图文) + assistant(动作)
+    metadata = sample["metadata"]  # 单独保存，不送入模型</pre>
+<p>读取脚本直接从 tar 中取图片并校验 SHA256，不需要先展开全部文件。可以用仓库中的逐局清单筛选任务、布局和版本。</p></section>
+<section><h2>训练前还需确定</h2><ul>
+<li>训练／验证集如何按整局、布局或任务划分；目前没有指定 split。</li>
+<li>是否监督输出 note，以及学生部署时如何维持短记忆。原始 note 已保留。</li>
+<li>使用所选 PEAR 模板检查序列长度和 loss mask；只对 assistant completion 计算训练损失。</li>
+</ul><p>图片完整解码、原输入／标签／实际调用一致性及图文消息重建已通过。尚未开训，尚未执行所选训练器的 tokenization／loss-mask 验收。数据许可尚未指定。</p></section>
+<footer><p>数据快照：2026-12-08T06:25:28.817347+00:00<br><a href="https://huggingface.co/datasets/yuzhench/jev/commits/main">查看 HF 发布记录</a><br>公开仓库链接已验证；完整数据上传及匿名下载核验仍在进行。</p><a href="./">返回团队工作台</a></footer>
+</main>
+<script>
+// A pending share page notices the atomic HF publication without another login.
+const statusNode=document.getElementById('upload-status');
+if(statusNode.dataset.ready!=='true'){
+ fetch('https://huggingface.co/datasets/yuzhench/jev/resolve/main/dataset_summary.json',{cache:'no-store'})
+ .then(r=>r.ok?r.json():null).then(s=>{if(s&&s.counts&&s.counts.episodes>=325&&s.counts.sft_samples>=2956){
+ statusNode.textContent='HF 数据文件已发布，可以按下面的方法下载。下方数字为 2026-12-08 快照；更新以 HF 仓库为准。';
+ }}).catch(()=>{});
+}
+</script></body></html>
