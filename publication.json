@@ -30,6 +30,12 @@
       "added": "2026-12-06",
       "classification": "untrained_architecture_and_latency_only",
       "note": "User-requested architecture document; no legacy videos or results restored."
+    },
+    {
+      "id": "pear_sft",
+      "added": "2026-12-08",
+      "classification": "training_plan_only",
+      "note": "User-requested SFT plan page; no results, no videos; legacy publishers stay paused."
     }
   ],
   "info_pages": [
