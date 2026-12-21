@@ -19,9 +19,11 @@
     {
       "id": "robodojo_runs_20261205",
       "added": "2026-12-05",
-      "harness_version": "7.6.6 to 7.6.10",
+      "harness_version": "7.6.6 to 7.18.1 (the episodes shown); the counts at the top cover every whole-task model episode, 7.6.5 to 7.21.2",
       "classification": "sensor-only-v7",
-      "note": "Asked for by the user on 2026-12-05: the 19 RoboDojo tasks of the learning set, one or two episodes each, what the cameras showed before every call and the calls. Episodes run with RGB-D and encoders only. The legacy publishers stay paused and the historical videos stay withdrawn."
+      "note": "Asked for by the user on 2026-12-05: the 19 RoboDojo tasks of the learning set, one or two episodes each, what the cameras showed before every call and the calls. Episodes run with RGB-D and encoders only. The legacy publishers stay paused and the historical videos stay withdrawn.",
+      "updated": "2026-12-21",
+      "update_note": "Asked for by the user on 2026-12-21: which RoboDojo tasks have been solved and which not, made accurate. A table at the top counts every whole-task model episode on the AGX up to the pause of 2026-12-09 (312 episodes, all recorded sensor-only-v7), plus the results of the 18 tasks nothing was learned on; the episodes of 12-07/08 are added. Every episode shown that a model played has its episode.json in the evidence checked at publication; the four scripted probes have none."
     }
   ],
   "research_pages": [
@@ -49,7 +51,9 @@
       "id": "benchmarks",
       "added": "2026-12-07",
       "classification": "index_no_episode_recordings",
-      "note": "Asked for by the user on 2026-12-06: one page for all benchmarks, leading to LIBERO, DexJoCo and RoboDojo. Links only."
+      "note": "Asked for by the user on 2026-12-06: one page for all benchmarks, leading to LIBERO, DexJoCo and RoboDojo. Links only.",
+      "updated": "2026-12-21",
+      "update_note": "RoboDojo card brought up to date from the same counts (2026-12-21). Links only; no recordings."
     },
     {
       "id": "benchmarks_libero",
