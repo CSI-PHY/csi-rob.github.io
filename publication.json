@@ -74,6 +74,18 @@
       "note": "User-requested link and download guide for the public yuzhench/jev snapshot. No vault or historical media was restored.",
       "hf_commit": "a9ac7d174e232091d99f37413e1ca220e488731f",
       "upload_status_at_publication": "published_and_verified"
+    },
+    {
+      "id": "reflection_walkthrough",
+      "added": "2026-12-21",
+      "classification": "diagram_no_episode_recordings",
+      "note": "Asked for by the user on 2026-12-21: the detailed diagram of the reflection of harness 8.0.0 (who hands what to whom, arrow by arrow), as its own page. A diagram and text; no recordings. The legacy publishers stay paused."
+    },
+    {
+      "id": "reflection_live",
+      "added": "2026-12-21",
+      "classification": "live_progress_small_pictures_no_videos",
+      "note": "Asked for by the user on 2026-12-21: where a running round of the reflection stands, read by the page from the encrypted progress that reporting machines push to branches progress/<name> of this repository (the page holds the key to open it). Small still pictures of sensor-only-v7 episodes and of the benchmark's demonstration; no videos, nothing of the evaluator's files. The legacy publishers stay paused."
     }
   ]
 }
