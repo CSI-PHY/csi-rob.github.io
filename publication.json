@@ -1,91 +1,97 @@
 {
-  "version": "2026-12-01.1",
-  "videos_withdrawn": true,
-  "legacy_publishers_paused": true,
-  "reason": "Historical results used simulator-only information and are not sensor-only evidence.",
-  "harness_version": "6.1.0",
-  "sensor_only_release": false,
-  "sam_position_branch": "sy77777en/libero-sam31-position",
-  "sam_position_commit": "f7a9d56519f73bdee4ae5d6a8dd93c89bc7c1692",
-  "sam_position_classification": "partial_gt_position_ablation",
-  "sensor_only_pages": [
-    {
-      "id": "dexjoco_reflection_20261205",
-      "added": "2026-12-05",
-      "harness_version": "7.6.4",
-      "classification": "sensor-only-v7",
-      "note": "Asked for by the user on 2026-12-05: recordings of DexJoCo episodes run with RGB-D and encoders only, next to the benchmark's official demonstrations. The legacy publishers stay paused and the historical videos stay withdrawn."
-    },
-    {
-      "id": "robodojo_runs_20261205",
-      "added": "2026-12-05",
-      "harness_version": "7.6.6 to 7.18.1 (the episodes shown); the counts at the top cover every whole-task model episode, 7.6.5 to 7.21.2",
-      "classification": "sensor-only-v7",
-      "note": "Asked for by the user on 2026-12-05: the 19 RoboDojo tasks of the learning set, one or two episodes each, what the cameras showed before every call and the calls. Episodes run with RGB-D and encoders only. The legacy publishers stay paused and the historical videos stay withdrawn.",
-      "updated": "2026-12-21",
-      "update_note": "Asked for by the user on 2026-12-21: which RoboDojo tasks have been solved and which not, made accurate. A table at the top counts every whole-task model episode on the AGX up to the pause of 2026-12-09 (312 episodes, all recorded sensor-only-v7), plus the results of the 18 tasks nothing was learned on; the episodes of 12-07/08 are added. Every episode shown that a model played has its episode.json in the evidence checked at publication; the four scripted probes have none."
-    }
-  ],
-  "research_pages": [
-    {
-      "id": "jev_architecture",
-      "added": "2026-12-06",
-      "classification": "untrained_architecture_and_latency_only",
-      "note": "User-requested architecture document; no legacy videos or results restored."
-    },
-    {
-      "id": "pear_sft",
-      "added": "2026-12-08",
-      "classification": "training_plan_only",
-      "note": "User-requested SFT plan page; no results, no videos; legacy publishers stay paused."
-    }
-  ],
-  "info_pages": [
-    {
-      "id": "overview",
-      "added": "2026-12-07",
-      "classification": "diagram_no_episode_recordings",
-      "note": "Asked for by the user on 2026-12-06: the project's latest diagram as its own page. No recordings; the legacy publishers stay paused."
-    },
-    {
-      "id": "benchmarks",
-      "added": "2026-12-07",
-      "classification": "index_no_episode_recordings",
-      "note": "Asked for by the user on 2026-12-06: one page for all benchmarks, leading to LIBERO, DexJoCo and RoboDojo. Links only.",
-      "updated": "2026-12-21",
-      "update_note": "RoboDojo card brought up to date from the same counts (2026-12-21). Links only; no recordings."
-    },
-    {
-      "id": "benchmarks_libero",
-      "added": "2026-12-07",
-      "classification": "table_no_episode_recordings",
-      "note": "Asked for by the user on 2026-12-06: LIBERO's own page. A table of which LIBERO-10 tasks the sensor-only mechanism records as solved; no recordings."
-    },
-    {
-      "id": "one_inference",
-      "added": "2026-12-08",
-      "classification": "diagram_with_one_turn_of_a_sensor_only_episode",
-      "note": "Asked for by the user on 2026-12-08: what one call of the execution model is made of (input, call, output, execution, what is carried on), as its own page. Its numbers and its three camera frames are one turn of a pour_liquid_into_cup episode run with RGB-D and encoders only (harness 7.14.3); no episode recording. The legacy publishers stay paused."
-    },
-    {
-      "id": "jev_dataset",
-      "added": "2026-12-08",
-      "classification": "public_dataset_download_index",
-      "note": "User-requested link and download guide for the public yuzhench/jev snapshot. No vault or historical media was restored.",
-      "hf_commit": "a9ac7d174e232091d99f37413e1ca220e488731f",
-      "upload_status_at_publication": "published_and_verified"
-    },
-    {
-      "id": "reflection_walkthrough",
-      "added": "2026-12-21",
-      "classification": "diagram_no_episode_recordings",
-      "note": "Asked for by the user on 2026-12-21: the detailed diagram of the reflection of harness 8.0.0 (who hands what to whom, arrow by arrow), as its own page. A diagram and text; no recordings. The legacy publishers stay paused."
-    },
-    {
-      "id": "reflection_live",
-      "added": "2026-12-21",
-      "classification": "live_progress_small_pictures_no_videos",
-      "note": "Asked for by the user on 2026-12-21: where a running round of the reflection stands, read by the page from the encrypted progress that reporting machines push to branches progress/<name> of this repository (the page holds the key to open it). Small still pictures of sensor-only-v7 episodes and of the benchmark's demonstration; no videos, nothing of the evaluator's files. The legacy publishers stay paused."
-    }
-  ]
+ "version": "2026-12-01.1",
+ "videos_withdrawn": true,
+ "legacy_publishers_paused": true,
+ "reason": "Historical results used simulator-only information and are not sensor-only evidence.",
+ "harness_version": "6.1.0",
+ "sensor_only_release": false,
+ "sam_position_branch": "sy77777en/libero-sam31-position",
+ "sam_position_commit": "f7a9d56519f73bdee4ae5d6a8dd93c89bc7c1692",
+ "sam_position_classification": "partial_gt_position_ablation",
+ "sensor_only_pages": [
+  {
+   "id": "dexjoco_reflection_20261205",
+   "added": "2026-12-05",
+   "harness_version": "7.6.4",
+   "classification": "sensor-only-v7",
+   "note": "Asked for by the user on 2026-12-05: recordings of DexJoCo episodes run with RGB-D and encoders only, next to the benchmark's official demonstrations. The legacy publishers stay paused and the historical videos stay withdrawn."
+  },
+  {
+   "id": "robodojo_runs_20261205",
+   "added": "2026-12-05",
+   "harness_version": "7.6.6 to 7.18.1 (the episodes shown); the counts at the top cover every whole-task model episode, 7.6.5 to 7.21.2",
+   "classification": "sensor-only-v7",
+   "note": "Asked for by the user on 2026-12-05: the 19 RoboDojo tasks of the learning set, one or two episodes each, what the cameras showed before every call and the calls. Episodes run with RGB-D and encoders only. The legacy publishers stay paused and the historical videos stay withdrawn.",
+   "updated": "2026-12-21",
+   "update_note": "Asked for by the user on 2026-12-21: which RoboDojo tasks have been solved and which not, made accurate. A table at the top counts every whole-task model episode on the AGX up to the pause of 2026-12-09 (312 episodes, all recorded sensor-only-v7), plus the results of the 18 tasks nothing was learned on; the episodes of 12-07/08 are added. Every episode shown that a model played has its episode.json in the evidence checked at publication; the four scripted probes have none."
+  }
+ ],
+ "research_pages": [
+  {
+   "id": "jev_architecture",
+   "added": "2026-12-06",
+   "classification": "untrained_architecture_and_latency_only",
+   "note": "User-requested architecture document; no legacy videos or results restored."
+  },
+  {
+   "id": "pear_sft",
+   "added": "2026-12-08",
+   "classification": "training_plan_only",
+   "note": "User-requested SFT plan page; no results, no videos; legacy publishers stay paused."
+  }
+ ],
+ "info_pages": [
+  {
+   "id": "overview",
+   "added": "2026-12-07",
+   "classification": "diagram_no_episode_recordings",
+   "note": "Asked for by the user on 2026-12-06: the project's latest diagram as its own page. No recordings; the legacy publishers stay paused."
+  },
+  {
+   "id": "benchmarks",
+   "added": "2026-12-07",
+   "classification": "index_no_episode_recordings",
+   "note": "Asked for by the user on 2026-12-06: one page for all benchmarks, leading to LIBERO, DexJoCo and RoboDojo. Links only.",
+   "updated": "2026-12-21",
+   "update_note": "RoboDojo card brought up to date from the same counts (2026-12-21). Links only; no recordings."
+  },
+  {
+   "id": "benchmarks_libero",
+   "added": "2026-12-07",
+   "classification": "table_no_episode_recordings",
+   "note": "Asked for by the user on 2026-12-06: LIBERO's own page. A table of which LIBERO-10 tasks the sensor-only mechanism records as solved; no recordings."
+  },
+  {
+   "id": "one_inference",
+   "added": "2026-12-08",
+   "classification": "diagram_with_one_turn_of_a_sensor_only_episode",
+   "note": "Asked for by the user on 2026-12-08: what one call of the execution model is made of (input, call, output, execution, what is carried on), as its own page. Its numbers and its three camera frames are one turn of a pour_liquid_into_cup episode run with RGB-D and encoders only (harness 7.14.3); no episode recording. The legacy publishers stay paused."
+  },
+  {
+   "id": "jev_dataset",
+   "added": "2026-12-08",
+   "classification": "public_dataset_download_index",
+   "note": "User-requested link and download guide for the public yuzhench/jev snapshot. No vault or historical media was restored.",
+   "hf_commit": "a9ac7d174e232091d99f37413e1ca220e488731f",
+   "upload_status_at_publication": "published_and_verified"
+  },
+  {
+   "id": "reflection_walkthrough",
+   "added": "2026-12-21",
+   "classification": "diagram_no_episode_recordings",
+   "note": "Asked for by the user on 2026-12-21: the detailed diagram of the reflection of harness 8.0.0 (who hands what to whom, arrow by arrow), as its own page. A diagram and text; no recordings. The legacy publishers stay paused."
+  },
+  {
+   "id": "reflection_live",
+   "added": "2026-12-21",
+   "classification": "live_progress_small_pictures_no_videos",
+   "note": "Asked for by the user on 2026-12-21: where a running round of the reflection stands, read by the page from the encrypted progress that reporting machines push to branches progress/<name> of this repository (the page holds the key to open it). Small still pictures of sensor-only-v7 episodes and of the benchmark's demonstration; no videos, nothing of the evaluator's files. The legacy publishers stay paused."
+  },
+  {
+   "id": "reflection_learned",
+   "added": "2026-12-22",
+   "classification": "live_progress_small_pictures_no_videos",
+   "note": "Asked for by the user on 2026-12-22: the progress of each round of the reflection (8.0.0 and after) that learned its task, kept as the round ended, in one place; one is added as each task is learned. Read by the page from the same encrypted branches progress/<name> as reflection_live (the page holds the key). Small still pictures of sensor-only-v7 episodes and of the benchmark's demonstration; no videos, nothing of the evaluator's files. The legacy publishers stay paused."
+  }
+ ]
 }
