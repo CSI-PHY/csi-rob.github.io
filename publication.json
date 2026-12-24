@@ -92,6 +92,12 @@
    "added": "2026-12-22",
    "classification": "live_progress_small_pictures_no_videos",
    "note": "Asked for by the user on 2026-12-22: the progress of each round of the reflection (8.0.0 and after) that learned its task, kept as the round ended, in one place; one is added as each task is learned. Read by the page from the same encrypted branches progress/<name> as reflection_live (the page holds the key). Small still pictures of sensor-only-v7 episodes and of the benchmark's demonstration; no videos, nothing of the evaluator's files. The legacy publishers stay paused."
+  },
+  {
+   "id": "progress_20261224",
+   "added": "2026-12-24",
+   "classification": "table_no_episode_recordings",
+   "note": "Asked for by the user on 2026-12-24: where the grasping and motion work of harness 9.5.1 stands, as one narrow page that reads on a phone: the results of seven RoboDojo episodes run with RGB-D and encoders only, the state of the 19 learning tasks, the open problems. Tables and text; no recordings. The legacy publishers stay paused."
   }
  ]
 }
