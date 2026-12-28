@@ -28,9 +28,10 @@
   {
    "id": "call_walkthrough_20261228",
    "added": "2026-12-28",
-   "harness_version": "9.18.1 (LIBERO-10 task 9) and 9.16.13 (RoboDojo stack_bowls)",
+   "harness_version": "9.16.13 (LIBERO-10 task 7 and RoboDojo stack_bowls)",
    "classification": "sensor-only-v7",
-   "note": "Asked for by the user on 2026-12-27/28: two episodes replayed call by call, to explain how the method works (one LIBERO, one RoboDojo): the cameras' frames of each call of the model beside the map in 3D, with what the library measured for a taking or a putting down (points, the grasps considered, the one carried out). Both episodes were run with RGB-D and encoders only and their episode.json was checked at publication. The legacy publishers stay paused and the historical videos stay withdrawn."
+   "note": "Asked for by the user on 2026-12-27/28: two episodes replayed call by call, to explain how the method works (one LIBERO, one RoboDojo): the cameras' frames of each call of the model beside the map in 3D, with what the library measured for a taking or a putting down (points, the grasps considered, the one carried out). Both episodes were run with RGB-D and encoders only and their episode.json was checked at publication. The legacy publishers stay paused and the historical videos stay withdrawn.",
+   "update_note": "Later on 2026-12-28, asked for by the user: the LIBERO episode replaced by LIBERO-10 task 7 (two things into the basket), whose end is plain in the last frame; the mark of a call says only whether the function was refused or carried out; the evaluator's conditions are named under the last frame. Both episodes' episode.json checked again at publication."
   }
  ],
  "research_pages": [
