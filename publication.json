@@ -24,6 +24,13 @@
    "note": "Asked for by the user on 2026-12-05: the 19 RoboDojo tasks of the learning set, one or two episodes each, what the cameras showed before every call and the calls. Episodes run with RGB-D and encoders only. The legacy publishers stay paused and the historical videos stay withdrawn.",
    "updated": "2026-12-21",
    "update_note": "Asked for by the user on 2026-12-21: which RoboDojo tasks have been solved and which not, made accurate. A table at the top counts every whole-task model episode on the AGX up to the pause of 2026-12-09 (312 episodes, all recorded sensor-only-v7), plus the results of the 18 tasks nothing was learned on; the episodes of 12-07/08 are added. Every episode shown that a model played has its episode.json in the evidence checked at publication; the four scripted probes have none."
+  },
+  {
+   "id": "call_walkthrough_20261228",
+   "added": "2026-12-28",
+   "harness_version": "9.18.1 (LIBERO-10 task 9) and 9.16.13 (RoboDojo stack_bowls)",
+   "classification": "sensor-only-v7",
+   "note": "Asked for by the user on 2026-12-27/28: two episodes replayed call by call, to explain how the method works (one LIBERO, one RoboDojo): the cameras' frames of each call of the model beside the map in 3D, with what the library measured for a taking or a putting down (points, the grasps considered, the one carried out). Both episodes were run with RGB-D and encoders only and their episode.json was checked at publication. The legacy publishers stay paused and the historical videos stay withdrawn."
   }
  ],
  "research_pages": [
