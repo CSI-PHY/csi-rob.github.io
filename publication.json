@@ -99,13 +99,9 @@
    "id": "reflection_live",
    "added": "2026-12-21",
    "classification": "live_progress_small_pictures_no_videos",
-   "note": "Asked for by the user on 2026-12-21: where a running round of the reflection stands, read by the page from the encrypted progress that reporting machines push to branches progress/<name> of this repository (the page holds the key to open it). Small still pictures of sensor-only-v7 episodes and of the benchmark's demonstration; no videos, nothing of the evaluator's files. The legacy publishers stay paused."
-  },
-  {
-   "id": "reflection_learned",
-   "added": "2026-12-22",
-   "classification": "live_progress_small_pictures_no_videos",
-   "note": "Asked for by the user on 2026-12-22: the progress of each round of the reflection (8.0.0 and after) that learned its task, kept as the round ended, in one place; one is added as each task is learned. Read by the page from the same encrypted branches progress/<name> as reflection_live (the page holds the key). Small still pictures of sensor-only-v7 episodes and of the benchmark's demonstration; no videos, nothing of the evaluator's files. The legacy publishers stay paused."
+   "note": "Asked for by the user on 2026-12-21: where a running round of the reflection stands, read by the page from the encrypted progress that reporting machines push to branches progress/<name> of this repository (the page holds the key to open it). Small still pictures of sensor-only-v7 episodes and of the benchmark's demonstration; no videos, nothing of the evaluator's files. The legacy publishers stay paused.",
+   "updated": "2026-12-28",
+   "update_note": "Asked for by the user on 2026-12-28: the rounds going on and the rounds that learned their task on one page: the running round's diagram at once, the learned ones as a table (benchmark, task, version), a row opening that round's course; only rounds on the layered library (9.16 and after). The same encrypted progress branches; small still pictures, no videos."
   }
  ],
  "removed_pages": [
@@ -113,6 +109,11 @@
    "id": "progress_20261224",
    "removed": "2026-12-28",
    "note": "Asked for by the user on 2026-12-28: the page on grasping and motion of 2026-12-24 (harness 9.5.1) is out of date and is taken off the site."
+  },
+  {
+   "id": "reflection_learned",
+   "removed": "2026-12-28",
+   "note": "Asked for by the user on 2026-12-28: the learned rounds are shown on the page reflection_live, under one sidebar entry; this page is taken off."
   }
  ]
 }
