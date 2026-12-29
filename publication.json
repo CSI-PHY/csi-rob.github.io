@@ -28,7 +28,7 @@
   {
    "id": "call_walkthrough_20261228",
    "added": "2026-12-28",
-   "harness_version": "9.16.13 to 9.18.1",
+   "harness_version": "9.16.13 to 9.21.0",
    "classification": "sensor-only-v7",
    "note": "Asked for by the user on 2026-12-27/28: two episodes replayed call by call, to explain how the method works (one LIBERO, one RoboDojo): the cameras' frames of each call of the model beside the map in 3D, with what the library measured for a taking or a putting down (points, the grasps considered, the one carried out). Both episodes were run with RGB-D and encoders only and their episode.json was checked at publication. The legacy publishers stay paused and the historical videos stay withdrawn.",
    "update_note": "Later on 2026-12-28, asked for by the user: this page is now the list of the examples, LIBERO on one side and RoboDojo on the other, a row a task leading to its replay (pages example_<suite>__<task>); it holds no recording itself."
@@ -36,9 +36,11 @@
   {
    "id_prefix": "example_",
    "added": "2026-12-28",
-   "harness_version": "9.16.13 to 9.18.1 (each task's latest whole-task model episode on the layered library)",
+   "harness_version": "9.16.13 to 9.21.0 (each task's latest whole-task model episode on the layered library)",
    "classification": "sensor-only-v7",
-   "note": "Asked for by the user on 2026-12-28: for every task of the four LIBERO suites and of the 18 RoboDojo learning tasks one episode replayed call by call beside the map (a page a task, reached from the list on call_walkthrough_20261228, not in the sidebar), to show how the layered library does as a whole, the tasks not done included. Every episode's episode.json is checked as sensor-only-v7 at publication. The legacy publishers stay paused and the historical videos stay withdrawn."
+   "note": "Asked for by the user on 2026-12-28: for every task of the four LIBERO suites and of the 18 RoboDojo learning tasks one episode replayed call by call beside the map (a page a task, reached from the list on call_walkthrough_20261228, not in the sidebar), to show how the layered library does as a whole, the tasks not done included. Every episode's episode.json is checked as sensor-only-v7 at publication. The legacy publishers stay paused and the historical videos stay withdrawn.",
+   "updated": "2026-12-28",
+   "update_note": "Later on 2026-12-28, asked for by the user (\"你等下有了更新的之后帮我更新一下网站\"): the examples of RoboDojo classify_objects and arrange_largest_number are now their episodes on library 9.21.0 (the two tasks the user had looked at and asked to be run again), and their pages show the whole map all the time, a thing by its coarse solid until a camera on a hand has seen it and by its fine form after. The other 56 examples are as they were. Both new episodes' episode.json were checked as sensor-only-v7 at publication."
   }
  ],
  "research_pages": [
