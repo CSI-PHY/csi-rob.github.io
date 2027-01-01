@@ -115,6 +115,12 @@
    "added": "2026-12-31",
    "classification": "task_selection_and_split_document_only",
    "note": "Five benchmark catalogs; no new experiment results or recordings. Legacy withdrawal stays enabled."
+  },
+  {
+   "id": "qwen_results_v1021",
+   "added": "2027-01-01",
+   "classification": "table_no_episode_recordings",
+   "note": "Asked for by the user on 2027-01-01: the results of Qwen4-35B-A3B and Qwen3.8-27B with the harness (library 10.2.1), each with its default thinking on and off, on LIBERO (40 tasks x 3) and RoboDojo (36 tasks x 3): success rate and the number of model calls averaged over the episodes that succeeded, by test part, train part and in all. Tables only; no recordings. The legacy publishers stay paused."
   }
  ],
  "removed_pages": [
